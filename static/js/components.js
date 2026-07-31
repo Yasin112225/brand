@@ -76,7 +76,7 @@ function headerTemplate() {
 
     <!-- mobile menu -->
     <div id="mobile-menu" class="lg:hidden fixed inset-0 top-20 bg-noir z-40 opacity-0 pointer-events-none transition-opacity duration-500">
-      <nav class="px-8 pt-12">${mobileLinks}
+      <nav class="px-8 pt-12 bg-noir/80 backdrop-blur-md">${mobileLinks}
         <div class="mt-10 pt-8 border-t border-line flex gap-8 text-sm text-smoke">
           <a href="wishlist.html" class="hover:text-snow transition-colors">علاقه‌مندی‌ها</a>
           <a href="profile.html" class="hover:text-snow transition-colors">حساب کاربری</a>
