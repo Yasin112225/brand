@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>جستجو — NOIR ATELIER</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="static/js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="static/css/custom.css" />
+</head>
+<body class="bg-noir text-snow">
+
+  <div id="site-header"></div>
+
+  <main>
+    <!-- Search input — full stage -->
+    <section class="mx-auto max-w-4xl px-6 pt-24 lg:pt-36 text-center space-y-10">
+      <p class="latin text-[10px] tracking-superwide text-smoke" data-reveal>SEARCH</p>
+      <h1 class="text-4xl lg:text-6xl font-extralight" data-reveal data-reveal-delay="1">به دنبال چه هستید؟</h1>
+      <div class="max-w-xl mx-auto" data-reveal data-reveal-delay="2">
+        <input id="search-input" type="text" autocomplete="off"
+          placeholder="نام قطعه، دسته، حال‌وهوا..."
+          class="field text-center !text-lg !py-4" />
+      </div>
+    </section>
+
+    <!-- Results -->
+    <section class="mx-auto max-w-[1600px] px-6 lg:px-12 pt-24">
+      <p id="result-label" class="text-[11px] text-smoke tracking-wide mb-10 text-center"></p>
+
+      <div id="results-products" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-20"></div>
+
+      <div id="results-articles-wrap" class="hidden pt-28">
+        <div class="text-center space-y-4 mb-14">
+          <p class="latin text-[10px] tracking-superwide text-smoke">FROM THE JOURNAL</p>
+          <h2 class="text-3xl font-extralight">در ژورنال</h2>
+        </div>
+        <div id="results-articles" class="grid md:grid-cols-3 gap-x-10 gap-y-16"></div>
+      </div>
+
+      <div id="no-results" class="hidden py-24 text-center space-y-6">
+        <p class="latin text-[10px] tracking-superwide text-smoke">NOTHING FOUND</p>
+        <p class="text-3xl font-extralight">چیزی پیدا نشد.</p>
+        <p class="text-smoke font-light text-sm">با واژه‌ای دیگر امتحان کنید — یا اجازه دهید مجموعه شما را غافلگیر کند.</p>
+        <a href="shop.html" class="btn-ghost !mt-8">دیدن مجموعه</a>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="static/js/data.js"></script>
+  <script src="static/js/main.js"></script>
+  <script src="static/js/components.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const input = document.getElementById("search-input");
+      const productsHost = document.getElementById("results-products");
+      const articlesWrap = document.getElementById("results-articles-wrap");
+      const articlesHost = document.getElementById("results-articles");
+      const label = document.getElementById("result-label");
+      const noResults = document.getElementById("no-results");
+
+      function render(query) {
+        const q = query.trim();
+        if (!q) {
+          /* default: show new arrivals */
+          const fresh = PRODUCTS.filter((p) => p.isNew);
+          label.textContent = "تازه‌های مجموعه";
+          productsHost.innerHTML = fresh.map((p, i) => productEditorial(p, i)).join("");
+          articlesWrap.classList.add("hidden");
+          noResults.classList.add("hidden");
+          refreshReveal();
+          return;
+        }
+
+        const matchP = PRODUCTS.filter((p) =>
+          [p.name, p.nameEn, p.category, p.style, p.description].join(" ").includes(q)
+        );
+        const matchA = ARTICLES.filter((a) =>
+          [a.title, a.excerpt, a.category].join(" ").includes(q)
+        );
+
+        label.textContent = matchP.length
+          ? `${faNum(matchP.length)} قطعه برای «${q}»`
+          : "";
+        productsHost.innerHTML = matchP.map((p, i) => productEditorial(p, i)).join("");
+
+        articlesWrap.classList.toggle("hidden", matchA.length === 0);
+        articlesHost.innerHTML = matchA.map((a, i) => articleEditorial(a, i)).join("");
+
+        noResults.classList.toggle("hidden", matchP.length > 0 || matchA.length > 0);
+        refreshReveal();
+      }
+
+      let debounce;
+      input.addEventListener("input", () => {
+        clearTimeout(debounce);
+        debounce = setTimeout(() => render(input.value), 250);
+      });
+
+      const initial = qs("q") || "";
+      input.value = initial;
+      render(initial);
+      input.focus();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوک — NOIR ATELIER</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="static/js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="static/css/custom.css" />
+</head>
+<body class="bg-noir text-snow">
+
+  <div id="site-header"></div>
+
+  <main id="page"></main>
+
+  <div id="site-footer"></div>
+
+  <script src="static/js/data.js"></script>
+  <script src="static/js/main.js"></script>
+  <script src="static/js/components.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const look = getLook(qs("slug")) || LOOKS[0];
+      document.title = `${look.title} — NOIR ATELIER`;
+      const pieces = getProductsByIds(look.productIds);
+
+      document.getElementById("page").innerHTML = `
+
+      <!-- full-bleed opening -->
+      <section class="relative h-[90vh] min-h-[560px] overflow-hidden">
+        <img src="${look.cover}" alt="${escapeHtml(look.title)}"
+          class="absolute inset-0 w-full h-full object-cover opacity-70" />
+        <div class="absolute inset-0 bg-gradient-to-t from-noir via-transparent to-noir/40"></div>
+        <div class="absolute inset-x-0 bottom-0 pb-16 lg:pb-24 text-center px-6">
+          <p class="latin text-[10px] tracking-superwide text-smoke mb-5" data-reveal>
+            ${escapeHtml(look.titleEn).toUpperCase()}
+          </p>
+          <h1 class="text-5xl md:text-7xl font-extralight" data-reveal data-reveal-delay="1">${escapeHtml(look.title)}</h1>
+          <p class="mt-5 text-[12px] tracking-[0.25em] text-smoke" data-reveal data-reveal-delay="2">${escapeHtml(look.mood)}</p>
+        </div>
+      </section>
+
+      <!-- the story -->
+      <section class="mx-auto max-w-3xl px-6 pt-24 lg:pt-32 text-center space-y-8">
+        <p class="latin text-[10px] tracking-superwide text-smoke" data-reveal>THE MOOD</p>
+        <p class="text-lg lg:text-2xl font-extralight leading-[2.2]" data-reveal data-reveal-delay="1">${escapeHtml(look.story)}</p>
+      </section>
+
+      <!-- gallery -->
+      <section class="mx-auto max-w-[1600px] px-6 lg:px-12 pt-24 lg:pt-32 grid md:grid-cols-2 gap-6 lg:gap-10">
+        <div class="img-editorial aspect-[4/5]" data-reveal>
+          <img src="${look.images[1]}" alt="" loading="lazy" />
+        </div>
+        <div class="img-editorial aspect-[4/5] md:mt-24" data-reveal data-reveal-delay="2">
+          <img src="${look.images[2]}" alt="" loading="lazy" />
+        </div>
+      </section>
+
+      <!-- style note -->
+      <section class="mx-auto max-w-[1600px] px-6 lg:px-12 pt-24 lg:pt-32">
+        <div class="border border-line p-10 lg:p-16 grid lg:grid-cols-12 gap-8 items-start" data-reveal>
+          <p class="latin text-[10px] tracking-superwide text-smoke lg:col-span-3">STYLE NOTE</p>
+          <p class="lg:col-span-9 text-lg font-extralight leading-9">${escapeHtml(look.styleNote)}</p>
+        </div>
+      </section>
+
+      <!-- pieces in this look -->
+      <section class="mx-auto max-w-[1600px] px-6 lg:px-12 pt-28 lg:pt-40">
+        <div class="text-center space-y-4 mb-16" data-reveal>
+          <p class="latin text-[10px] tracking-superwide text-smoke">THE PIECES</p>
+          <h2 class="text-3xl lg:text-4xl font-extralight">قطعات این لوک</h2>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-16">
+          ${pieces.map((p, i) => productEditorial(p, i)).join("")}
+        </div>
+      </section>
+
+      <!-- back -->
+      <section class="text-center pt-24" data-reveal>
+        <a href="lookbook.html" class="btn-ghost">بازگشت به لوک‌بوک</a>
+      </section>
+      `;
+
+      refreshReveal();
+    });
+  </script>
+</body>
+</html>

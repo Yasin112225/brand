@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>فروشگاه — NOIR ATELIER</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="static/js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="static/css/custom.css" />
+</head>
+<body class="bg-noir text-snow">
+
+  <div id="site-header"></div>
+
+  <main>
+
+    <!-- Page opening -->
+    <section class="mx-auto max-w-[1600px] px-6 lg:px-12 pt-20 lg:pt-28 pb-16">
+      <p class="latin text-[10px] tracking-superwide text-smoke mb-6" data-reveal>THE COLLECTION</p>
+      <h1 class="text-5xl lg:text-7xl font-extralight" data-reveal data-reveal-delay="1">مجموعه</h1>
+      <p class="mt-6 text-smoke font-light max-w-md leading-8 text-sm" data-reveal data-reveal-delay="2">
+        هر قطعه، محدود. هر انتخاب، عمدی. مجموعه‌ای که دو بار در سال نوشته می‌شود.
+      </p>
+    </section>
+
+    <!-- Filters — quiet text rows, not dashboard controls -->
+    <section class="border-y border-line sticky top-20 z-30 bg-noir/90 backdrop-blur-md">
+      <div class="mx-auto max-w-[1600px] px-6 lg:px-12 py-5 flex flex-wrap items-center gap-x-8 gap-y-3">
+        <div id="category-filter" class="flex flex-wrap items-center gap-x-6 gap-y-2"></div>
+        <span class="hidden lg:block w-px h-4 bg-line"></span>
+        <div id="style-filter" class="flex flex-wrap items-center gap-x-6 gap-y-2"></div>
+      </div>
+    </section>
+
+    <!-- Grid -->
+    <section class="mx-auto max-w-[1600px] px-6 lg:px-12 pt-20">
+      <p id="result-count" class="text-[11px] text-smoke tracking-wide mb-10"></p>
+      <div id="product-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-20"></div>
+      <div id="empty-state" class="hidden py-32 text-center space-y-4">
+        <p class="latin text-[10px] tracking-superwide text-smoke">NOTHING HERE</p>
+        <p class="text-2xl font-extralight">قطعه‌ای با این انتخاب پیدا نشد.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="static/js/data.js"></script>
+  <script src="static/js/main.js"></script>
+  <script src="static/js/components.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      let activeCategory = qs("category") || "همه";
+      let activeStyle = "همه";
+
+      const catHost = document.getElementById("category-filter");
+      const styleHost = document.getElementById("style-filter");
+      const grid = document.getElementById("product-grid");
+      const empty = document.getElementById("empty-state");
+      const count = document.getElementById("result-count");
+
+      function filterBtn(label, active) {
+        return `<button data-filter="${label}"
+          class="text-[12px] tracking-wide transition-colors duration-500 ${
+            active ? "text-snow border-b border-snow pb-0.5" : "text-smoke hover:text-snow"
+          }">${label}</button>`;
+      }
+
+      function renderFilters() {
+        catHost.innerHTML = CATEGORIES.map((c) => filterBtn(c, c === activeCategory)).join("");
+        styleHost.innerHTML = STYLE_FILTERS.map((s) => filterBtn(s, s === activeStyle)).join("");
+      }
+
+      function renderGrid() {
+        const items = PRODUCTS.filter(
+          (p) =>
+            (activeCategory === "همه" || p.category === activeCategory) &&
+            (activeStyle === "همه" || p.style === activeStyle)
+        );
+        count.textContent = items.length ? `${faNum(items.length)} قطعه` : "";
+        grid.innerHTML = items.map((p, i) => productEditorial(p, i)).join("");
+        empty.classList.toggle("hidden", items.length > 0);
+        refreshReveal(grid);
+      }
+
+      catHost.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-filter]");
+        if (!btn) return;
+        activeCategory = btn.dataset.filter;
+        renderFilters();
+        renderGrid();
+      });
+      styleHost.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-filter]");
+        if (!btn) return;
+        activeStyle = btn.dataset.filter;
+        renderFilters();
+        renderGrid();
+      });
+
+      renderFilters();
+      renderGrid();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ورود — NOIR ATELIER</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="static/js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="static/css/custom.css" />
+</head>
+<body class="bg-noir text-snow">
+
+  <div id="site-header"></div>
+
+  <main class="min-h-[70vh] grid lg:grid-cols-2">
+
+    <!-- Editorial side -->
+    <div class="relative hidden lg:block overflow-hidden">
+      <img src="https://picsum.photos/seed/photo-1517841905240-472988babdf9/1400/1750?grayscale" alt=""
+        class="absolute inset-0 w-full h-full object-cover opacity-60" />
+      <div class="absolute inset-0 bg-gradient-to-l from-noir via-noir/30 to-transparent"></div>
+      <div class="absolute bottom-16 right-16 space-y-4">
+        <p class="latin text-[10px] tracking-superwide text-smoke">WELCOME BACK</p>
+        <p class="text-3xl font-extralight leading-snug">جهان نوآر<br />منتظر شماست.</p>
+      </div>
+    </div>
+
+    <!-- Form side -->
+    <div class="flex items-center justify-center px-6 py-24">
+      <div class="w-full max-w-sm space-y-12">
+        <div class="space-y-4" data-reveal>
+          <p class="latin text-[10px] tracking-superwide text-smoke">SIGN IN</p>
+          <h1 class="text-4xl font-extralight">ورود</h1>
+        </div>
+
+        <form id="login-form" class="space-y-8" data-reveal data-reveal-delay="1">
+          <div>
+            <label class="block text-[11px] tracking-[0.3em] text-smoke mb-2">ایمیل</label>
+            <input id="login-email" type="email" required class="field" placeholder="example@mail.com" />
+          </div>
+          <div>
+            <label class="block text-[11px] tracking-[0.3em] text-smoke mb-2">رمز عبور</label>
+            <input type="password" required minlength="6" class="field" placeholder="••••••••" />
+          </div>
+          <div class="flex items-center justify-between text-[12px]">
+            <label class="flex items-center gap-2 text-smoke cursor-pointer">
+              <input type="checkbox" class="accent-current" />
+              مرا به خاطر بسپار
+            </label>
+            <a href="#" class="link-draw text-smoke hover:text-snow transition-colors">فراموشی رمز؟</a>
+          </div>
+          <button type="submit" class="btn-solid w-full">ورود</button>
+        </form>
+
+        <p class="text-sm text-smoke font-light text-center" data-reveal data-reveal-delay="2">
+          هنوز عضو خانه‌ی نوآر نیستید؟
+          <a href="register.html" class="link-draw text-snow">عضویت</a>
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="static/js/data.js"></script>
+  <script src="static/js/main.js"></script>
+  <script src="static/js/components.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("login-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const email = document.getElementById("login-email").value;
+        Store.login(email.split("@")[0], email);
+        toast("خوش آمدید.");
+        setTimeout(() => (location.href = "profile.html"), 900);
+      });
+    });
+  </script>
+</body>
+</html>

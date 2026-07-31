@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سبد خرید — NOIR ATELIER</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="static/js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="static/css/custom.css" />
+</head>
+<body class="bg-noir text-snow">
+
+  <div id="site-header"></div>
+
+  <main>
+    <section class="mx-auto max-w-[1400px] px-6 lg:px-12 pt-20 lg:pt-28">
+      <p class="latin text-[10px] tracking-superwide text-smoke mb-6" data-reveal>YOUR SELECTION</p>
+      <h1 class="text-5xl lg:text-6xl font-extralight" data-reveal data-reveal-delay="1">مجموعه‌ی شما</h1>
+    </section>
+
+    <section class="mx-auto max-w-[1400px] px-6 lg:px-12 pt-16">
+      <!-- empty -->
+      <div id="cart-empty" class="hidden py-24 text-center space-y-6">
+        <p class="latin text-[10px] tracking-superwide text-smoke">EMPTY</p>
+        <p class="text-3xl font-extralight">مجموعه‌ی شما هنوز خالی است.</p>
+        <p class="text-smoke font-light text-sm">قطعه‌ای که با شما بماند، منتظر است.</p>
+        <a href="shop.html" class="btn-ghost !mt-8">دیدن مجموعه</a>
+      </div>
+
+      <!-- items + summary -->
+      <div id="cart-content" class="grid lg:grid-cols-12 gap-16">
+        <div id="cart-items" class="lg:col-span-8 divide-y divide-line border-t border-b border-line"></div>
+
+        <aside class="lg:col-span-4">
+          <div class="border border-line p-8 lg:p-10 space-y-8 sticky top-32">
+            <p class="latin text-[10px] tracking-superwide text-smoke">SUMMARY</p>
+            <div class="space-y-4 text-sm font-light">
+              <div class="flex justify-between">
+                <span class="text-smoke">جمع قطعات</span>
+                <span id="sum-subtotal"></span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-smoke">ارسال</span>
+                <span>رایگان</span>
+              </div>
+              <div class="flex justify-between pt-4 border-t border-line text-base">
+                <span>مبلغ نهایی</span>
+                <span id="sum-total"></span>
+              </div>
+            </div>
+            <a href="checkout.html" class="btn-solid w-full">ادامه‌ی خرید</a>
+            <p class="text-[11px] text-smoke leading-6 text-center">ارسال رایگان برای همه‌ی سفارش‌ها — بسته‌بندی امضادار نوآر</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="static/js/data.js"></script>
+  <script src="static/js/main.js"></script>
+  <script src="static/js/components.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const itemsHost = document.getElementById("cart-items");
+      const emptyEl = document.getElementById("cart-empty");
+      const contentEl = document.getElementById("cart-content");
+
+      function render() {
+        const cart = Store.getCart();
+        emptyEl.classList.toggle("hidden", cart.length > 0);
+        contentEl.classList.toggle("hidden", cart.length === 0);
+        if (!cart.length) return;
+
+        itemsHost.innerHTML = cart.map((row, i) => {
+          const p = PRODUCTS.find((p) => p.id === row.id);
+          if (!p) return "";
+          return `
+          <div class="py-8 flex gap-6 lg:gap-10">
+            <a href="product.html?slug=${p.slug}" class="img-editorial w-28 lg:w-36 aspect-[4/5] shrink-0">
+              <img src="${p.images[0]}" alt="${escapeHtml(p.name)}" loading="lazy" />
+            </a>
+            <div class="flex-1 flex flex-col justify-between py-1">
+              <div class="space-y-2">
+                <p class="latin text-[9px] tracking-superwide text-smoke">${escapeHtml(p.nameEn).toUpperCase()}</p>
+                <a href="product.html?slug=${p.slug}" class="block text-lg font-light hover:text-smoke transition-colors">${escapeHtml(p.name)}</a>
+                <p class="text-[12px] text-smoke">سایز ${escapeHtml(row.size)} — رنگ ${escapeHtml(row.color)}</p>
+              </div>
+              <div class="flex items-center justify-between">
+                <div class="flex items-center border border-line">
+                  <button data-action="inc" data-index="${i}" class="w-9 h-9 text-smoke hover:text-snow transition-colors">+</button>
+                  <span class="w-9 text-center text-sm">${faNum(row.qty)}</span>
+                  <button data-action="dec" data-index="${i}" class="w-9 h-9 text-smoke hover:text-snow transition-colors">−</button>
+                </div>
+                <div class="flex items-center gap-6">
+                  <span class="text-sm font-light">${formatPrice(p.price * row.qty)}</span>
+                  <button data-action="remove" data-index="${i}" class="text-[11px] text-smoke hover:text-snow tracking-wide transition-colors">حذف</button>
+                </div>
+              </div>
+            </div>
+          </div>`;
+        }).join("");
+
+        document.getElementById("sum-subtotal").textContent = formatPrice(Store.cartTotal());
+        document.getElementById("sum-total").textContent = formatPrice(Store.cartTotal());
+      }
+
+      itemsHost.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-action]");
+        if (!btn) return;
+        const i = Number(btn.dataset.index);
+        const cart = Store.getCart();
+        if (btn.dataset.action === "inc") Store.setCartQty(i, cart[i].qty + 1);
+        if (btn.dataset.action === "dec") Store.setCartQty(i, cart[i].qty - 1);
+        if (btn.dataset.action === "remove") Store.removeFromCart(i);
+        render();
+      });
+
+      render();
+    });
+  </script>
+</body>
+</html>

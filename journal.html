@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ژورنال — NOIR ATELIER</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="static/js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="static/css/custom.css" />
+</head>
+<body class="bg-noir text-snow">
+
+  <div id="site-header"></div>
+
+  <main>
+
+    <!-- Opening -->
+    <section class="mx-auto max-w-[1600px] px-6 lg:px-12 pt-20 lg:pt-28 pb-16">
+      <p class="latin text-[10px] tracking-superwide text-smoke mb-6" data-reveal>THE JOURNAL</p>
+      <h1 class="text-5xl lg:text-7xl font-extralight" data-reveal data-reveal-delay="1">ژورنال</h1>
+      <p class="mt-6 text-smoke font-light max-w-md leading-8 text-sm" data-reveal data-reveal-delay="2">
+        نوشته‌هایی درباره‌ی سبک، سکوت، و آنچه می‌پوشیم — از آتلیه‌ی نوآر.
+      </p>
+    </section>
+
+    <!-- Category filter -->
+    <section class="border-y border-line">
+      <div class="mx-auto max-w-[1600px] px-6 lg:px-12 py-5">
+        <div id="category-filter" class="flex flex-wrap items-center gap-x-6 gap-y-2"></div>
+      </div>
+    </section>
+
+    <!-- Featured article -->
+    <section id="featured-host" class="mx-auto max-w-[1600px] px-6 lg:px-12 pt-20"></section>
+
+    <!-- Article grid -->
+    <section class="mx-auto max-w-[1600px] px-6 lg:px-12 pt-24">
+      <div id="article-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-16"></div>
+    </section>
+
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="static/js/data.js"></script>
+  <script src="static/js/main.js"></script>
+  <script src="static/js/components.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      let activeCategory = "همه";
+
+      const filterHost = document.getElementById("category-filter");
+      const featuredHost = document.getElementById("featured-host");
+      const grid = document.getElementById("article-grid");
+
+      function renderFilters() {
+        filterHost.innerHTML = JOURNAL_CATEGORIES.map((c) =>
+          `<button data-filter="${c}"
+            class="text-[12px] tracking-wide transition-colors duration-500 ${
+              c === activeCategory ? "text-snow border-b border-snow pb-0.5" : "text-smoke hover:text-snow"
+            }">${c}</button>`
+        ).join("");
+      }
+
+      function render() {
+        const items = ARTICLES.filter(
+          (a) => activeCategory === "همه" || a.category === activeCategory
+        );
+        const [featured, ...rest] = items;
+
+        featuredHost.innerHTML = featured
+          ? `
+          <a href="article.html?slug=${featured.slug}" class="group grid lg:grid-cols-12 gap-10 items-center" data-reveal>
+            <div class="img-editorial aspect-[16/9] lg:col-span-8">
+              <img src="${featured.cover}" alt="${escapeHtml(featured.title)}" loading="lazy" />
+            </div>
+            <div class="lg:col-span-4 space-y-5">
+              <div class="flex items-center gap-4 text-[11px] text-smoke tracking-wide">
+                <span>${escapeHtml(featured.category)}</span>
+                <span class="w-6 h-px bg-line inline-block"></span>
+                <span>${escapeHtml(featured.date)}</span>
+              </div>
+              <h2 class="text-3xl lg:text-4xl font-extralight leading-tight">${escapeHtml(featured.title)}</h2>
+              <p class="text-sm text-smoke font-light leading-8">${escapeHtml(featured.excerpt)}</p>
+              <span class="link-draw text-xs tracking-[0.25em] text-snow inline-block">خواندن مقاله</span>
+            </div>
+          </a>`
+          : "";
+
+        grid.innerHTML = rest.map((a, i) => articleEditorial(a, i)).join("");
+        refreshReveal();
+      }
+
+      filterHost.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-filter]");
+        if (!btn) return;
+        activeCategory = btn.dataset.filter;
+        renderFilters();
+        render();
+      });
+
+      renderFilters();
+      render();
+    });
+  </script>
+</body>
+</html>

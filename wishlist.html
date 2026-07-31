@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>علاقه‌مندی‌ها — NOIR ATELIER</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="static/js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="static/css/custom.css" />
+</head>
+<body class="bg-noir text-snow">
+
+  <div id="site-header"></div>
+
+  <main>
+    <section class="mx-auto max-w-[1600px] px-6 lg:px-12 pt-20 lg:pt-28">
+      <p class="latin text-[10px] tracking-superwide text-smoke mb-6" data-reveal>SAVED PIECES</p>
+      <h1 class="text-5xl lg:text-6xl font-extralight" data-reveal data-reveal-delay="1">علاقه‌مندی‌ها</h1>
+      <p class="mt-6 text-smoke font-light max-w-md leading-8 text-sm" data-reveal data-reveal-delay="2">
+        قطعاتی که چشم شما را گرفته‌اند — پیش از آنکه دست شما را بگیرند.
+      </p>
+    </section>
+
+    <section class="mx-auto max-w-[1600px] px-6 lg:px-12 pt-20">
+      <div id="wishlist-empty" class="hidden py-24 text-center space-y-6">
+        <p class="latin text-[10px] tracking-superwide text-smoke">EMPTY</p>
+        <p class="text-3xl font-extralight">هنوز چیزی ذخیره نکرده‌اید.</p>
+        <p class="text-smoke font-light text-sm">در مجموعه بگردید؛ چیزی شما را پیدا خواهد کرد.</p>
+        <a href="shop.html" class="btn-ghost !mt-8">دیدن مجموعه</a>
+      </div>
+      <div id="wishlist-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-20"></div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="static/js/data.js"></script>
+  <script src="static/js/main.js"></script>
+  <script src="static/js/components.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const grid = document.getElementById("wishlist-grid");
+      const empty = document.getElementById("wishlist-empty");
+
+      function render() {
+        const ids = Store.getWishlist();
+        const items = PRODUCTS.filter((p) => ids.includes(p.id));
+        empty.classList.toggle("hidden", items.length > 0);
+
+        grid.innerHTML = items.map((p, i) => `
+          <div class="relative">
+            ${productEditorial(p, i)}
+            <button data-remove="${p.id}" aria-label="حذف"
+              class="absolute top-4 left-4 z-10 w-9 h-9 bg-noir/70 backdrop-blur border border-line text-smoke hover:text-snow hover:border-smoke transition-all duration-500 flex items-center justify-center text-lg leading-none">×</button>
+          </div>`).join("");
+
+        refreshReveal(grid);
+      }
+
+      grid.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-remove]");
+        if (!btn) return;
+        e.preventDefault();
+        Store.toggleWishlist(btn.dataset.remove);
+        toast("از علاقه‌مندی‌ها حذف شد.");
+        render();
+      });
+
+      render();
+    });
+  </script>
+</body>
+</html>

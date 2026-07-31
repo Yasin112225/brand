@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تکمیل خرید — NOIR ATELIER</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="static/js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="static/css/custom.css" />
+</head>
+<body class="bg-noir text-snow">
+
+  <div id="site-header"></div>
+
+  <main>
+    <section class="mx-auto max-w-[1400px] px-6 lg:px-12 pt-20 lg:pt-28">
+      <p class="latin text-[10px] tracking-superwide text-smoke mb-6" data-reveal>CHECKOUT</p>
+      <h1 class="text-5xl lg:text-6xl font-extralight" data-reveal data-reveal-delay="1">تکمیل خرید</h1>
+    </section>
+
+    <section id="checkout-body" class="mx-auto max-w-[1400px] px-6 lg:px-12 pt-16 grid lg:grid-cols-12 gap-16">
+
+      <!-- Form -->
+      <form id="checkout-form" class="lg:col-span-7 space-y-14" data-reveal>
+
+        <div class="space-y-8">
+          <p class="latin text-[10px] tracking-superwide text-smoke">01 — DELIVERY</p>
+          <div class="grid sm:grid-cols-2 gap-8">
+            <div>
+              <label class="block text-[11px] tracking-[0.3em] text-smoke mb-2">نام و نام خانوادگی</label>
+              <input type="text" required class="field" placeholder="نام کامل" />
+            </div>
+            <div>
+              <label class="block text-[11px] tracking-[0.3em] text-smoke mb-2">شماره تماس</label>
+              <input type="tel" required class="field" placeholder="۰۹۱۲..." />
+            </div>
+          </div>
+          <div>
+            <label class="block text-[11px] tracking-[0.3em] text-smoke mb-2">شهر</label>
+            <input type="text" required class="field" placeholder="تهران" />
+          </div>
+          <div>
+            <label class="block text-[11px] tracking-[0.3em] text-smoke mb-2">نشانی کامل</label>
+            <textarea rows="3" required class="field resize-none" placeholder="خیابان، کوچه، پلاک..."></textarea>
+          </div>
+          <div class="max-w-[200px]">
+            <label class="block text-[11px] tracking-[0.3em] text-smoke mb-2">کد پستی</label>
+            <input type="text" required class="field" placeholder="۱۰ رقم" />
+          </div>
+        </div>
+
+        <div class="space-y-6">
+          <p class="latin text-[10px] tracking-superwide text-smoke">02 — PAYMENT</p>
+          <div class="space-y-3">
+            <label class="flex items-center gap-4 border border-line p-5 cursor-pointer hover:border-smoke transition-colors duration-500">
+              <input type="radio" name="payment" checked class="accent-current" />
+              <span class="font-light text-sm">پرداخت آنلاین — درگاه امن</span>
+            </label>
+            <label class="flex items-center gap-4 border border-line p-5 cursor-pointer hover:border-smoke transition-colors duration-500">
+              <input type="radio" name="payment" class="accent-current" />
+              <span class="font-light text-sm">پرداخت در محل — فقط تهران</span>
+            </label>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-solid w-full sm:w-auto">ثبت نهایی سفارش</button>
+      </form>
+
+      <!-- Order summary -->
+      <aside class="lg:col-span-5" data-reveal data-reveal-delay="2">
+        <div class="border border-line p-8 lg:p-10 space-y-8 sticky top-32">
+          <p class="latin text-[10px] tracking-superwide text-smoke">YOUR ORDER</p>
+          <div id="order-lines" class="divide-y divide-line"></div>
+          <div class="space-y-4 text-sm font-light pt-2">
+            <div class="flex justify-between">
+              <span class="text-smoke">جمع قطعات</span>
+              <span id="sum-subtotal"></span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-smoke">ارسال</span>
+              <span>رایگان</span>
+            </div>
+            <div class="flex justify-between pt-4 border-t border-line text-base">
+              <span>مبلغ نهایی</span>
+              <span id="sum-total"></span>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- success state -->
+    <section id="checkout-success" class="hidden mx-auto max-w-2xl px-6 py-32 text-center space-y-8">
+      <p class="latin text-[10px] tracking-superwide text-smoke">MERCI</p>
+      <h2 class="text-4xl lg:text-5xl font-extralight leading-snug">سفارش شما ثبت شد.</h2>
+      <p class="text-smoke font-light leading-8 text-sm max-w-md mx-auto">
+        قطعات شما با دست بسته‌بندی می‌شوند و به زودی راهی خانه‌تان خواهند شد. جزئیات سفارش به ایمیل شما ارسال شد.
+      </p>
+      <a href="index.html" class="btn-ghost !mt-6">بازگشت به خانه</a>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="static/js/data.js"></script>
+  <script src="static/js/main.js"></script>
+  <script src="static/js/components.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const cart = Store.getCart();
+      if (!cart.length) {
+        location.replace("cart.html");
+        return;
+      }
+
+      document.getElementById("order-lines").innerHTML = cart.map((row) => {
+        const p = PRODUCTS.find((p) => p.id === row.id);
+        if (!p) return "";
+        return `
+        <div class="py-4 flex items-center gap-4">
+          <div class="img-editorial w-14 aspect-[4/5] shrink-0">
+            <img src="${p.images[0]}" alt="" loading="lazy" />
+          </div>
+          <div class="flex-1 text-sm font-light">
+            <p>${escapeHtml(p.name)}</p>
+            <p class="text-[11px] text-smoke mt-1">${escapeHtml(row.size)} — ${escapeHtml(row.color)} × ${faNum(row.qty)}</p>
+          </div>
+          <span class="text-[12px] text-smoke">${formatPrice(p.price * row.qty)}</span>
+        </div>`;
+      }).join("");
+
+      document.getElementById("sum-subtotal").textContent = formatPrice(Store.cartTotal());
+      document.getElementById("sum-total").textContent = formatPrice(Store.cartTotal());
+
+      document.getElementById("checkout-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        Store.clearCart();
+        document.getElementById("checkout-body").classList.add("hidden");
+        document.getElementById("checkout-success").classList.remove("hidden");
+        scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+  </script>
+</body>
+</html>

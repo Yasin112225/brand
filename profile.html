@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>حساب کاربری — NOIR ATELIER</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="static/js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="static/css/custom.css" />
+</head>
+<body class="bg-noir text-snow">
+
+  <div id="site-header"></div>
+
+  <main id="page" class="mx-auto max-w-[1400px] px-6 lg:px-12 pt-20 lg:pt-28"></main>
+
+  <div id="site-footer"></div>
+
+  <script src="static/js/data.js"></script>
+  <script src="static/js/main.js"></script>
+  <script src="static/js/components.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const user = Store.getUser();
+      const page = document.getElementById("page");
+
+      if (!user) {
+        page.innerHTML = `
+        <div class="py-24 text-center space-y-8 max-w-md mx-auto">
+          <p class="latin text-[10px] tracking-superwide text-smoke" data-reveal>MEMBERS ONLY</p>
+          <h1 class="text-4xl font-extralight" data-reveal data-reveal-delay="1">وارد نشده‌اید.</h1>
+          <p class="text-smoke font-light leading-8 text-sm" data-reveal data-reveal-delay="2">
+            برای دیدن حساب کاربری، ابتدا وارد خانه‌ی نوآر شوید.
+          </p>
+          <div class="flex justify-center gap-4 pt-4" data-reveal data-reveal-delay="3">
+            <a href="login.html" class="btn-solid">ورود</a>
+            <a href="register.html" class="btn-ghost">عضویت</a>
+          </div>
+        </div>`;
+        refreshReveal();
+        return;
+      }
+
+      const wishlistCount = Store.getWishlist().length;
+      const cartCount = Store.cartCount();
+
+      page.innerHTML = `
+      <div class="space-y-16">
+        <!-- greeting -->
+        <div class="space-y-5" data-reveal>
+          <p class="latin text-[10px] tracking-superwide text-smoke">THE MEMBER</p>
+          <h1 class="text-5xl lg:text-6xl font-extralight">سلام، ${escapeHtml(user.name)}</h1>
+          <p class="text-smoke font-light text-sm latin tracking-wider">${escapeHtml(user.email)}</p>
+        </div>
+
+        <!-- quick stats -->
+        <div class="grid sm:grid-cols-3 gap-px bg-line border border-line" data-reveal data-reveal-delay="1">
+          <a href="cart.html" class="bg-noir p-10 space-y-3 hover:bg-surface transition-colors duration-500">
+            <p class="latin text-[10px] tracking-superwide text-smoke">CART</p>
+            <p class="text-3xl font-extralight">${faNum(cartCount)}</p>
+            <p class="text-[12px] text-smoke">قطعه در مجموعه‌ی شما</p>
+          </a>
+          <a href="wishlist.html" class="bg-noir p-10 space-y-3 hover:bg-surface transition-colors duration-500">
+            <p class="latin text-[10px] tracking-superwide text-smoke">SAVED</p>
+            <p class="text-3xl font-extralight">${faNum(wishlistCount)}</p>
+            <p class="text-[12px] text-smoke">قطعه‌ی ذخیره‌شده</p>
+          </a>
+          <div class="bg-noir p-10 space-y-3">
+            <p class="latin text-[10px] tracking-superwide text-smoke">ORDERS</p>
+            <p class="text-3xl font-extralight">۰</p>
+            <p class="text-[12px] text-smoke">سفارش ثبت‌شده</p>
+          </div>
+        </div>
+
+        <!-- sections -->
+        <div class="grid lg:grid-cols-2 gap-px bg-line border border-line" data-reveal data-reveal-delay="2">
+          <div class="bg-noir p-10 lg:p-14 space-y-6">
+            <p class="latin text-[10px] tracking-superwide text-smoke">ORDER HISTORY</p>
+            <h2 class="text-2xl font-extralight">سفارش‌های شما</h2>
+            <p class="text-smoke font-light text-sm leading-8">
+              هنوز سفارشی ثبت نکرده‌اید. اولین قطعه‌ی نوآر شما، آغاز یک آرشیو شخصی است.
+            </p>
+            <a href="shop.html" class="link-draw text-xs tracking-[0.25em] inline-block">دیدن مجموعه</a>
+          </div>
+          <div class="bg-noir p-10 lg:p-14 space-y-6">
+            <p class="latin text-[10px] tracking-superwide text-smoke">DIGITAL WARDROBE</p>
+            <h2 class="text-2xl font-extralight">کمد دیجیتال</h2>
+            <p class="text-smoke font-light text-sm leading-8">
+              آرشیو زنده‌ی قطعات شما — با داستان و شناسنامه‌ی هر قطعه. در آزمایشگاه نوآر در حال ساخت است.
+            </p>
+            <span class="text-[11px] tracking-[0.4em] text-smoke/70">به زودی</span>
+          </div>
+        </div>
+
+        <!-- logout -->
+        <div data-reveal data-reveal-delay="3">
+          <button id="logout" class="btn-ghost">خروج از حساب</button>
+        </div>
+      </div>`;
+
+      document.getElementById("logout").addEventListener("click", () => {
+        Store.logout();
+        toast("به امید دیدار.");
+        setTimeout(() => (location.href = "index.html"), 900);
+      });
+
+      refreshReveal();
+    });
+  </script>
+</body>
+</html>

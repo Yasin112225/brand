@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOIR ATELIER — نوآر آتلیه</title>
+  <meta name="description" content="خانه‌ی مد نوآر — روایتی از مد، سبک و هنر. مجموعه‌های محدود، لوک‌بوک‌های الهام‌بخش و ژورنال سبک." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="static/js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="static/css/custom.css" />
+</head>
+<body class="bg-noir text-snow">
+
+  <div id="site-header"></div>
+
+  <main>
+
+    <!-- ============================================================ -->
+    <!-- HERO — full screen, cinematic, minimal text                   -->
+    <!-- ============================================================ -->
+    <section class="relative h-[calc(100svh-5rem)] min-h-[600px] overflow-hidden">
+      <img
+        src="https://picsum.photos/seed/photo-1509631179647-0177331693ae/2400/1440?grayscale"
+        alt=""
+        class="absolute inset-0 w-full h-full object-cover opacity-70" />
+      <div class="absolute inset-0 bg-gradient-to-t from-noir via-noir/30 to-noir/40"></div>
+
+      <div class="relative h-full flex flex-col items-center justify-center text-center px-6">
+        <p class="latin text-[11px] tracking-superwide text-smoke mb-8" data-reveal>COLLECTION 05 — AUTUMN 1405</p>
+        <h1 class="text-5xl md:text-7xl lg:text-8xl font-extralight leading-[1.15] max-w-5xl" data-reveal data-reveal-delay="1">
+          سکوت،<br />بلندترین صداست.
+        </h1>
+        <p class="mt-8 text-smoke font-light text-sm md:text-base max-w-md leading-8" data-reveal data-reveal-delay="2">
+          مجموعه‌ی جدید نوآر؛ برای کسانی که لازم نیست دیده شوند تا حس شوند.
+        </p>
+        <div class="mt-12 flex flex-col sm:flex-row gap-4" data-reveal data-reveal-delay="3">
+          <a href="shop.html" class="btn-solid">مشاهده‌ی مجموعه</a>
+          <a href="lookbook.html" class="btn-ghost">لوک‌بوک</a>
+        </div>
+      </div>
+
+      <!-- scroll hint -->
+      <div class="absolute bottom-8 right-1/2 translate-x-1/2 flex flex-col items-center gap-3 text-smoke">
+        <span class="text-[10px] tracking-[0.4em]">پایین</span>
+        <span class="block w-px h-12 bg-gradient-to-b from-smoke to-transparent"></span>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- MANIFESTO STRIP                                               -->
+    <!-- ============================================================ -->
+    <section class="border-y border-line overflow-hidden py-6 select-none" aria-hidden="true">
+      <div class="marquee-track gap-16 text-smoke/60 latin text-sm tracking-[0.4em] whitespace-nowrap">
+        <span>NOIR ATELIER — WEAR THE SILENCE — LIMITED BY DESIGN — TEHRAN · PARIS · TOKYO —&nbsp;</span>
+        <span>NOIR ATELIER — WEAR THE SILENCE — LIMITED BY DESIGN — TEHRAN · PARIS · TOKYO —&nbsp;</span>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- FEATURED DROPS — editorial, not product cards                 -->
+    <!-- ============================================================ -->
+    <section class="mx-auto max-w-[1600px] px-6 lg:px-12 pt-28 lg:pt-40">
+      <div class="flex items-end justify-between mb-16" data-reveal>
+        <div class="space-y-4">
+          <p class="latin text-[10px] tracking-superwide text-smoke">SELECTED PIECES</p>
+          <h2 class="text-4xl lg:text-5xl font-extralight">انتخاب سردبیر</h2>
+        </div>
+        <a href="shop.html" class="link-draw text-xs tracking-[0.25em] text-smoke hover:text-snow transition-colors hidden md:inline-block">همه‌ی قطعات</a>
+      </div>
+      <div id="featured-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-20"></div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- FULL-BLEED EDITORIAL BREAK                                    -->
+    <!-- ============================================================ -->
+    <section class="relative mt-32 lg:mt-44 h-[80vh] min-h-[500px] overflow-hidden">
+      <img
+        src="https://picsum.photos/seed/photo-1483985988355-763728e1935b/2400/1440?grayscale"
+        alt=""
+        class="absolute inset-0 w-full h-full object-cover opacity-60" />
+      <div class="absolute inset-0 bg-gradient-to-l from-noir/80 via-noir/20 to-transparent"></div>
+      <div class="relative h-full mx-auto max-w-[1600px] px-6 lg:px-12 flex items-center">
+        <div class="max-w-xl space-y-8" data-reveal>
+          <p class="latin text-[10px] tracking-superwide text-smoke">THE PHILOSOPHY</p>
+          <h2 class="text-4xl lg:text-6xl font-extralight leading-tight">ما لباس نمی‌فروشیم؛<br />جهان می‌سازیم.</h2>
+          <p class="text-smoke font-light leading-8 text-sm md:text-base">
+            هر مجموعه‌ی نوآر یک پرسش است، نه یک پاسخ. دو بار در سال، آهسته، محدود، و بدون تخفیف — چون چیزی که ارزش دارد، منتظر می‌مانَد.
+          </p>
+          <a href="about.html" class="btn-ghost">داستان ما</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- LOOKBOOK PREVIEW                                              -->
+    <!-- ============================================================ -->
+    <section class="mx-auto max-w-[1600px] px-6 lg:px-12 pt-28 lg:pt-40">
+      <div class="text-center space-y-4 mb-16" data-reveal>
+        <p class="latin text-[10px] tracking-superwide text-smoke">THE LOOKBOOK</p>
+        <h2 class="text-4xl lg:text-5xl font-extralight">لوک‌های این فصل</h2>
+      </div>
+      <div id="looks-grid" class="grid md:grid-cols-2 gap-x-10 gap-y-16"></div>
+      <div class="text-center mt-16" data-reveal>
+        <a href="lookbook.html" class="btn-ghost">همه‌ی لوک‌ها</a>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- LAB TEASER                                                    -->
+    <!-- ============================================================ -->
+    <section class="mt-32 lg:mt-44 border-y border-line bg-surface">
+      <div class="mx-auto max-w-[1600px] px-6 lg:px-12 py-24 lg:py-32 grid lg:grid-cols-2 gap-16 items-center">
+        <div class="space-y-8" data-reveal>
+          <p class="latin text-[10px] tracking-superwide text-smoke">NOIR LAB — COMING SOON</p>
+          <h2 class="text-4xl lg:text-5xl font-extralight leading-tight">آینده‌ی پوشیدن،<br />در آزمایشگاه نوآر.</h2>
+          <p class="text-smoke font-light leading-8 text-sm md:text-base max-w-md">
+            پرو مجازی، استایلیست هوش مصنوعی، فوتوشوت دیجیتال و کمد دیجیتال — تجربه‌هایی که مرز میان مد و فناوری را پاک می‌کنند.
+          </p>
+          <a href="lab.html" class="btn-ghost">ورود به آزمایشگاه</a>
+        </div>
+        <div class="grid grid-cols-2 gap-4" data-reveal data-reveal-delay="2">
+          <div class="border border-line p-8 space-y-3">
+            <p class="latin text-[10px] tracking-superwide text-smoke">01</p>
+            <p class="font-light">پرو مجازی</p>
+          </div>
+          <div class="border border-line p-8 space-y-3 translate-y-6">
+            <p class="latin text-[10px] tracking-superwide text-smoke">02</p>
+            <p class="font-light">استایلیست AI</p>
+          </div>
+          <div class="border border-line p-8 space-y-3">
+            <p class="latin text-[10px] tracking-superwide text-smoke">03</p>
+            <p class="font-light">فوتوشوت AI</p>
+          </div>
+          <div class="border border-line p-8 space-y-3 translate-y-6">
+            <p class="latin text-[10px] tracking-superwide text-smoke">04</p>
+            <p class="font-light">کمد دیجیتال</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- JOURNAL PREVIEW                                               -->
+    <!-- ============================================================ -->
+    <section class="mx-auto max-w-[1600px] px-6 lg:px-12 pt-28 lg:pt-40">
+      <div class="flex items-end justify-between mb-16" data-reveal>
+        <div class="space-y-4">
+          <p class="latin text-[10px] tracking-superwide text-smoke">THE JOURNAL</p>
+          <h2 class="text-4xl lg:text-5xl font-extralight">از ژورنال</h2>
+        </div>
+        <a href="journal.html" class="link-draw text-xs tracking-[0.25em] text-smoke hover:text-snow transition-colors hidden md:inline-block">همه‌ی نوشته‌ها</a>
+      </div>
+      <div id="journal-grid" class="grid md:grid-cols-3 gap-x-10 gap-y-16"></div>
+    </section>
+
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="static/js/data.js"></script>
+  <script src="static/js/main.js"></script>
+  <script src="static/js/components.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      /* Featured: editor's picks */
+      const picks = PRODUCTS.filter((p) => p.isEditorsPick).slice(0, 3);
+      document.getElementById("featured-grid").innerHTML =
+        picks.map((p, i) => productEditorial(p, i)).join("");
+
+      /* Looks: first two */
+      document.getElementById("looks-grid").innerHTML =
+        LOOKS.slice(0, 2).map((l, i) => lookEditorial(l, i)).join("");
+
+      /* Journal: latest three */
+      document.getElementById("journal-grid").innerHTML =
+        ARTICLES.slice(0, 3).map((a, i) => articleEditorial(a, i)).join("");
+
+      refreshReveal();
+    });
+  </script>
+</body>
+</html>

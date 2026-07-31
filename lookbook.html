@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوک‌بوک — NOIR ATELIER</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="static/js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="static/css/custom.css" />
+</head>
+<body class="bg-noir text-snow">
+
+  <div id="site-header"></div>
+
+  <main>
+
+    <!-- Opening spread -->
+    <section class="relative h-[70vh] min-h-[480px] overflow-hidden">
+      <img src="https://picsum.photos/seed/photo-1515886657613-9f3515b0c78f/2400/1440?grayscale" alt=""
+        class="absolute inset-0 w-full h-full object-cover opacity-60" />
+      <div class="absolute inset-0 bg-gradient-to-t from-noir via-noir/40 to-noir/30"></div>
+      <div class="relative h-full flex flex-col items-center justify-center text-center px-6">
+        <p class="latin text-[11px] tracking-superwide text-smoke mb-6" data-reveal>THE LOOKBOOK — VOL 05</p>
+        <h1 class="text-5xl md:text-7xl font-extralight" data-reveal data-reveal-delay="1">لوک‌بوک</h1>
+        <p class="mt-6 text-smoke font-light max-w-md leading-8 text-sm" data-reveal data-reveal-delay="2">
+          چهار روایت، چهار حال‌وهوا. این کاتالوگ نیست — نامه است.
+        </p>
+      </div>
+    </section>
+
+    <!-- Looks: alternating magazine spreads -->
+    <section id="looks-host" class="mx-auto max-w-[1600px] px-6 lg:px-12 pt-28 lg:pt-36 space-y-32 lg:space-y-44"></section>
+
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="static/js/data.js"></script>
+  <script src="static/js/main.js"></script>
+  <script src="static/js/components.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const host = document.getElementById("looks-host");
+
+      host.innerHTML = LOOKS.map((look, i) => {
+        const num = String(i + 1).padStart(2, "0");
+        const flip = i % 2 === 1;
+        return `
+        <article class="grid lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+          <a href="look.html?slug=${look.slug}"
+             class="group block lg:col-span-7 ${flip ? "lg:order-2" : ""}" data-reveal>
+            <div class="img-editorial aspect-[4/5] lg:aspect-[3/4]">
+              <img src="${look.cover}" alt="${escapeHtml(look.title)}" loading="lazy" />
+            </div>
+          </a>
+          <div class="lg:col-span-5 space-y-7 ${flip ? "lg:order-1" : ""}" data-reveal data-reveal-delay="2">
+            <p class="latin text-[10px] tracking-superwide text-smoke">LOOK ${num} — ${escapeHtml(look.titleEn).toUpperCase()}</p>
+            <h2 class="text-4xl lg:text-5xl font-extralight">${escapeHtml(look.title)}</h2>
+            <p class="text-[12px] tracking-[0.2em] text-smoke">${escapeHtml(look.mood)}</p>
+            <p class="text-smoke font-light leading-9 text-sm line-clamp-4">${escapeHtml(look.story)}</p>
+            <a href="look.html?slug=${look.slug}" class="btn-ghost">دیدن این لوک</a>
+          </div>
+        </article>`;
+      }).join("");
+
+      refreshReveal();
+    });
+  </script>
+</body>
+</html>

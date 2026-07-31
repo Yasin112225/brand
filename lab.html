@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>آزمایشگاه — NOIR ATELIER</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="static/js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="static/css/custom.css" />
+  <style>
+    /* Lab-only: slow drifting grid + glow pulse */
+    .lab-grid {
+      background-image:
+        linear-gradient(#1e1e1e 1px, transparent 1px),
+        linear-gradient(90deg, #1e1e1e 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+      -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+    }
+    @keyframes glowPulse {
+      0%, 100% { opacity: 0.25; }
+      50% { opacity: 0.55; }
+    }
+    .glow-pulse { animation: glowPulse 5s ease-in-out infinite; }
+  </style>
+</head>
+<body class="bg-noir text-snow">
+
+  <div id="site-header"></div>
+
+  <main>
+
+    <!-- ============================================================ -->
+    <!-- HERO — the future feels quiet too                             -->
+    <!-- ============================================================ -->
+    <section class="relative h-[80vh] min-h-[540px] overflow-hidden flex items-center justify-center">
+      <div class="absolute inset-0 lab-grid"></div>
+      <div class="absolute w-[480px] h-[480px] rounded-full bg-snow/5 blur-3xl glow-pulse"></div>
+
+      <div class="relative text-center px-6">
+        <p class="latin text-[11px] tracking-superwide text-smoke mb-8" data-reveal>NOIR LAB — EXPERIMENTAL DIVISION</p>
+        <h1 class="text-5xl md:text-7xl lg:text-8xl font-extralight leading-[1.15]" data-reveal data-reveal-delay="1">
+          آزمایشگاه نوآر
+        </h1>
+        <p class="mt-8 text-smoke font-light max-w-lg mx-auto leading-9 text-sm md:text-base" data-reveal data-reveal-delay="2">
+          جایی که مد، فناوری را می‌پوشد. چهار تجربه‌ی آینده — در حال ساخته‌شدن، آهسته و دقیق؛ مثل هر چیز دیگری در نوآر.
+        </p>
+        <p class="mt-12 inline-block border border-line px-8 py-3 text-[12px] tracking-[0.4em] text-smoke" data-reveal data-reveal-delay="3">
+          به زودی
+        </p>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- FOUR EXPERIENCES                                              -->
+    <!-- ============================================================ -->
+    <section class="mx-auto max-w-[1600px] px-6 lg:px-12 pt-16 lg:pt-24">
+      <div class="grid md:grid-cols-2 gap-px bg-line border border-line">
+
+        <!-- Virtual Try-On -->
+        <article class="group bg-noir p-10 lg:p-16 space-y-6 relative overflow-hidden" data-reveal>
+          <div class="absolute -top-20 -left-20 w-56 h-56 rounded-full bg-snow/5 blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-1000"></div>
+          <p class="latin text-[10px] tracking-superwide text-smoke">01 — VIRTUAL TRY-ON</p>
+          <h2 class="text-3xl lg:text-4xl font-extralight">پرو مجازی</h2>
+          <p class="text-smoke font-light leading-9 text-sm max-w-md">
+            لباس را ببینید، پیش از آنکه لمسش کنید. دوربین را باز می‌کنید، و پالتوی نوآر روی شانه‌های شما می‌نشیند — بی‌هیچ اتاق پرو، بی‌هیچ انتظاری.
+          </p>
+          <p class="text-[11px] tracking-[0.4em] text-smoke/70 pt-2">به زودی</p>
+        </article>
+
+        <!-- AI Stylist -->
+        <article class="group bg-noir p-10 lg:p-16 space-y-6 relative overflow-hidden" data-reveal data-reveal-delay="1">
+          <div class="absolute -top-20 -left-20 w-56 h-56 rounded-full bg-snow/5 blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-1000"></div>
+          <p class="latin text-[10px] tracking-superwide text-smoke">02 — AI STYLIST</p>
+          <h2 class="text-3xl lg:text-4xl font-extralight">استایلیست هوش مصنوعی</h2>
+          <p class="text-smoke font-light leading-9 text-sm max-w-md">
+            استایلیستی که سلیقه‌ی شما را یاد می‌گیرد، نه الگوریتم فروش را. از کمد شما شروع می‌کند و به زبان شما لباس می‌چیند — برای هر روز، هر قرار، هر حال.
+          </p>
+          <p class="text-[11px] tracking-[0.4em] text-smoke/70 pt-2">به زودی</p>
+        </article>
+
+        <!-- AI Photoshoot -->
+        <article class="group bg-noir p-10 lg:p-16 space-y-6 relative overflow-hidden" data-reveal data-reveal-delay="2">
+          <div class="absolute -top-20 -left-20 w-56 h-56 rounded-full bg-snow/5 blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-1000"></div>
+          <p class="latin text-[10px] tracking-superwide text-smoke">03 — AI PHOTOSHOOT</p>
+          <h2 class="text-3xl lg:text-4xl font-extralight">فوتوشوت هوش مصنوعی</h2>
+          <p class="text-smoke font-light leading-9 text-sm max-w-md">
+            هر خرید، یک ادیتوریال شخصی. لباس‌هایتان را در صحنه‌هایی ببینید که فقط برای شما نورپردازی شده‌اند — توکیو در باران، پاریس در گرگ‌ومیش.
+          </p>
+          <p class="text-[11px] tracking-[0.4em] text-smoke/70 pt-2">به زودی</p>
+        </article>
+
+        <!-- Digital Wardrobe -->
+        <article class="group bg-noir p-10 lg:p-16 space-y-6 relative overflow-hidden" data-reveal data-reveal-delay="3">
+          <div class="absolute -top-20 -left-20 w-56 h-56 rounded-full bg-snow/5 blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-1000"></div>
+          <p class="latin text-[10px] tracking-superwide text-smoke">04 — DIGITAL WARDROBE</p>
+          <h2 class="text-3xl lg:text-4xl font-extralight">کمد دیجیتال</h2>
+          <p class="text-smoke font-light leading-9 text-sm max-w-md">
+            آرشیو زنده‌ی هر آنچه دارید. هر قطعه‌ی نوآرِ شما، با داستان، شناسنامه‌ی پارچه و تاریخچه‌ی مراقبت — در کمدی که هیچ‌وقت شلوغ نمی‌شود.
+          </p>
+          <p class="text-[11px] tracking-[0.4em] text-smoke/70 pt-2">به زودی</p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- WAITLIST                                                      -->
+    <!-- ============================================================ -->
+    <section class="mx-auto max-w-2xl px-6 pt-28 lg:pt-36 text-center space-y-8">
+      <p class="latin text-[10px] tracking-superwide text-smoke" data-reveal>THE WAITLIST</p>
+      <h2 class="text-3xl lg:text-4xl font-extralight leading-snug" data-reveal data-reveal-delay="1">
+        اولین کسانی باشید که<br />آینده را می‌پوشند.
+      </h2>
+      <form id="waitlist-form" class="flex items-end gap-4 max-w-md mx-auto pt-4" data-reveal data-reveal-delay="2">
+        <input type="email" required placeholder="ایمیل شما" class="field flex-1" />
+        <button type="submit" class="btn-ghost !px-8 !py-3 shrink-0">ثبت‌نام</button>
+      </form>
+    </section>
+
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="static/js/data.js"></script>
+  <script src="static/js/main.js"></script>
+  <script src="static/js/components.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("waitlist-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        e.target.reset();
+        toast("نام شما در فهرست انتظار ثبت شد.");
+      });
+    });
+  </script>
+</body>
+</html>

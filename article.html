@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مقاله — NOIR ATELIER</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="static/js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="static/css/custom.css" />
+</head>
+<body class="bg-noir text-snow">
+
+  <div id="site-header"></div>
+
+  <main id="page"></main>
+
+  <div id="site-footer"></div>
+
+  <script src="static/js/data.js"></script>
+  <script src="static/js/main.js"></script>
+  <script src="static/js/components.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const article = getArticle(qs("slug")) || ARTICLES[0];
+      document.title = `${article.title} — NOIR ATELIER`;
+      const others = ARTICLES.filter((a) => a.id !== article.id).slice(0, 3);
+
+      document.getElementById("page").innerHTML = `
+
+      <!-- opening -->
+      <section class="mx-auto max-w-3xl px-6 pt-20 lg:pt-28 text-center space-y-7">
+        <div class="flex items-center justify-center gap-4 text-[11px] text-smoke tracking-wide" data-reveal>
+          <span>${escapeHtml(article.category)}</span>
+          <span class="w-6 h-px bg-line inline-block"></span>
+          <span>${escapeHtml(article.date)}</span>
+          <span class="w-6 h-px bg-line inline-block"></span>
+          <span>${escapeHtml(article.readingTime)}</span>
+        </div>
+        <h1 class="text-4xl md:text-5xl lg:text-6xl font-extralight leading-[1.4]" data-reveal data-reveal-delay="1">
+          ${escapeHtml(article.title)}
+        </h1>
+        <p class="text-smoke font-light leading-9" data-reveal data-reveal-delay="2">${escapeHtml(article.excerpt)}</p>
+      </section>
+
+      <!-- cover -->
+      <section class="mx-auto max-w-[1400px] px-6 lg:px-12 pt-16 lg:pt-20">
+        <div class="img-editorial aspect-[21/9]" data-reveal>
+          <img src="${article.cover}" alt="" />
+        </div>
+      </section>
+
+      <!-- body -->
+      <section class="mx-auto max-w-2xl px-6 pt-20 lg:pt-24 space-y-10">
+        ${article.body
+          .map(
+            (p, i) => `<p class="text-base lg:text-lg font-light leading-[2.4] ${
+              i === 0 ? "text-snow" : "text-snow/85"
+            }" data-reveal>${escapeHtml(p)}</p>`
+          )
+          .join("")}
+        <div class="pt-10 border-t border-line flex items-center justify-between" data-reveal>
+          <p class="latin text-[10px] tracking-superwide text-smoke">NOIR JOURNAL</p>
+          <a href="journal.html" class="link-draw text-xs tracking-[0.25em]">بازگشت به ژورنال</a>
+        </div>
+      </section>
+
+      <!-- more -->
+      <section class="mx-auto max-w-[1600px] px-6 lg:px-12 pt-32">
+        <div class="text-center space-y-4 mb-16" data-reveal>
+          <p class="latin text-[10px] tracking-superwide text-smoke">CONTINUE READING</p>
+          <h2 class="text-3xl lg:text-4xl font-extralight">نوشته‌های دیگر</h2>
+        </div>
+        <div class="grid md:grid-cols-3 gap-x-10 gap-y-16">
+          ${others.map((a, i) => articleEditorial(a, i)).join("")}
+        </div>
+      </section>
+      `;
+
+      refreshReveal();
+    });
+  </script>
+</body>
+</html>
